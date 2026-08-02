@@ -1,2 +1,14 @@
+sh
 #!/usr/bin/with-contenv sh
-exec netbird up --setup-key "${NB_SETUP_KEY}"
+# start the daemon in the background
+netbird daemon &
+
+# wait for its control socket to exist before calling `up`
+while [ ! -S /var/run/netbird.sock ]; do
+  sleep 1
+done
+
+netbird up --setup-key "${NB_SETUP_KEY}"
+
+# block here so s6 sees this as a running service (daemon is the actual process)
+wait
