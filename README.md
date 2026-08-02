@@ -1,0 +1,1 @@
+# netbird-nginx-proxy-manager
