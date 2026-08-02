@@ -1,9 +1,8 @@
+FROM netbirdio/netbird:rootless-latest AS netbird
 FROM jlesage/nginx-proxy-manager:latest
 
-# install netbird client
-RUN apk add --no-cache curl && \
-    curl -fsSL https://pkgs.netbird.io/install.sh | sh
+COPY --from=netbird /usr/local/bin/netbird /usr/local/bin/netbird
+COPY --from=netbird /usr/local/bin/netbird-manager /usr/local/bin/netbird-manager
 
-# register netbird as an s6 service so it runs alongside nginx
 COPY netbird-service /etc/services.d/netbird
 RUN chmod +x /etc/services.d/netbird/run
