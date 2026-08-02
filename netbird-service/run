@@ -1,2 +1,2 @@
-#!/usr/bin/execlineb -P
-netbird up --setup-key ${NB_SETUP_KEY}
+#!/usr/bin/with-contenv sh
+exec netbird up --setup-key "${NB_SETUP_KEY}"
